@@ -26,7 +26,7 @@ Bu hali ile bir anlam ifade etmiyor gibi görünsede <strong>background-image: u
 <ul>
  <li>Alıştırmaya başladığımızda bizi yönlendirdiği site, http://35.190.155.168/f7bb0df1c6/ şeklindedir. Sitenin adresinden bir dizin yapısı olduğunu anlıyoruz.
  <li>İlk olarak adresin sonunda yer alan <strong>f7bb0df1c6/</strong> kısmını silerek klasör yapısının açık olup olmadığını kontrol ediyoruz. Yararlı herhangi bir veriye ulaşamadık.
- <li>Bu sefer adresin sonuna <strong>background.png</strong> ekliyoruz ve adresimiz http://35.190.155.168/f7bb0df1c6/background.png şeklini almaktadır. Çünkü arka plan resmi bir URL olarak tanıtılmış, bu da bize sitede farklı bir yönlendirme olduğunu göstermektedir.
+ <li>Bu sefer adresin sonuna <strong>background.png</strong> ekliyoruz. Çünkü arka plan resmi bir URL olarak tanıtılmış, bu da bize sitede farklı bir yönlendirme olduğunu göstermektedir. Sonuç olarak adresimiz http://35.190.155.168/f7bb0df1c6/background.png şeklini almaktadır.
 </ul>
 
 <strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.

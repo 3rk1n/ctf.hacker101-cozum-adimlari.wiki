@@ -27,4 +27,4 @@ Bu hali ile bir anlam ifade etmiyor gibi görünsede *_background-image: url("ba
 * İlk olarak adresin sonunda yer alan *f7bb0df1c6/* kısmını silerek klasör yapısının açık olup olmadığını kontrol ediyoruz. Yararlı herhangi bir veriye ulaşamadık.
 * Bu sefer adresin sonuna *background.png* ekliyoruz. Çünkü arka plan resmi bir URL olarak tanıtılmış, bu da bize sitede farklı bir yönlendirme olduğunu göstermektedir.
 
-SONUÇ: İlgili bayrak ele geçerilmiştir.
+SONUÇ: İlgili bayrak ele geçirilmiştir.

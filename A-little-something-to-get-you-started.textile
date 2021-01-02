@@ -28,5 +28,4 @@ Bu hali ile bir anlam ifade etmiyor gibi görünsede <strong>background-image: u
  <li>İlk olarak adresin sonunda yer alan kısmı silerek klasör yapısının açık olup olmadığını kontrol ediyoruz. Yararlı herhangi bir veriye ulaşamadık.
  <li>Bu sefer adresin sonuna <strong>background.png</strong> ekliyoruz. Çünkü arka plan resmi bir URL olarak tanıtılmış, bu da bize sitede farklı bir yönlendirme olduğunu göstermektedir.
 </ul>
-
 <strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.

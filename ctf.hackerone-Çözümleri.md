@@ -1,5 +1,5 @@
 Bu alanda https://ctf.hacker101.com/ctf sitesinde yer alan CTF alıştırmalarının çözümleri yer almaktadır.
-Çözüm adımlarını kendi çözüm sırama göre, tabloyu ise seviyesi kolaydan zora doğru olacak şekilde oluşturdum.
+<br>Çözüm adımlarını kendi çözüm sırama göre, tabloyu ise seviyesi kolaydan zora doğru olacak şekilde oluşturdum.
 
 | SEVİYE | KAZANILAN PUAN | CTF İSMİ | KATEGORİ | BULUNMASI GEREKEN BAYRAK SAYISI |
 |--------|:---:|----------|----------|:---:|

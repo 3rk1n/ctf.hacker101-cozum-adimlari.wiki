@@ -22,7 +22,7 @@
 	</body>
 </html>
 ```
-Bu hali ile bir anlam ifade etmiyor gibi görünsede <strong>background-image: url("background.png");</strong> bize aradığımız ipucu vermektedir. Gelin şimdi bunu inceyelim.
+Bu hali ile bir anlam ifade etmiyor gibi görünsede <strong>background-image: url("background.png");</strong> bize aradığımız ipucunu vermektedir. Gelin şimdi bunu inceyelim.
 <ul>
 	<li>Alıştırmaya başladığımızda bizi yönlendirdiği sitenin adresinden bir dizin yapısı olduğunu anlıyoruz.
 	<li>İlk olarak adresin sonunda yer alan kısmı silerek klasör yapısının açık olup olmadığını kontrol ediyoruz. Yararlı herhangi bir veriye ulaşamadık.

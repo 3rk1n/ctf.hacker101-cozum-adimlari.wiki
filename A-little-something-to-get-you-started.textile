@@ -1,4 +1,4 @@
-https://ctf.hacker101.com/ctf sitesinde yer alan **Trivial** başlıklı alıştırmanın olduğu satırın sonunda yer alan **GO** seçeneği ile alıştırmamıza başlıyoruz.
+https://ctf.hacker101.com/ctf sitesinde yer alan **A little something to get you started** başlıklı alıştırmanın olduğu satırın sonunda yer alan **GO** seçeneği ile alıştırmamıza başlıyoruz.
 Sayfaya giriş yaptığımızda bizleri **Welcome to level 0. Enjoy your stay.** şeklinde basit bir yazı içeren internet sitesi karşılamaktadır.
 Ne kullanıcı adı ve parola yazabileceğimiz bir giriş sayfası, ne de inceleyebileyeceğimiz farklı bir alan karşımıza çıkmaktadır.
 Bu noktada öncelikli olarak **F12** yada **CTRL+SHIFT+I** seçeneği ile sitenin kod yapısını inceliyoruz.

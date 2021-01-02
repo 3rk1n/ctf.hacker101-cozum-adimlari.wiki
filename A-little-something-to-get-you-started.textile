@@ -1,8 +1,8 @@
-https://ctf.hacker101.com/ctf sitesinde yer alan **A little something to get you started** başlıklı alıştırmanın olduğu satırın sonunda yer alan **GO** seçeneği ile alıştırmamıza başlıyoruz.
-Sayfaya giriş yaptığımızda bizleri **Welcome to level 0. Enjoy your stay.** şeklinde basit bir yazı içeren internet sitesi karşılamaktadır.
-Ne kullanıcı adı ve parola yazabileceğimiz bir giriş sayfası, ne de inceleyebileyeceğimiz farklı bir alan karşımıza çıkmaktadır.
-Bu noktada öncelikli olarak **F12** yada **CTRL+SHIFT+I** seçeneği ile sitenin kod yapısını inceliyoruz.
-_Aynı şekilde **CTRL+U** yada sayfa üzerinde her hangi bir alanda faremizin sağ tuşuna basarak **Sayfa Kaynağını Görüntüle (View Page Source)** seçeneklerinden biri ile de kod yapısına bakabilirsiniz._
+<a href="https://ctf.hacker101.com/ctf">https://ctf.hacker101.com/ctf</a> sitesinde yer alan <strong>A little something to get you started</strong> başlıklı alıştırmanın olduğu satırın sonunda yer alan <strong>GO</strong> seçeneği ile alıştırmamıza başlıyoruz.
+<br>Sayfaya giriş yaptığımızda bizleri <strong>Welcome to level 0. Enjoy your stay.</strong> şeklinde basit bir yazı içeren internet sitesi karşılamaktadır.
+<br>Ne kullanıcı adı ve parola yazabileceğimiz bir giriş sayfası, ne de inceleyebileyeceğimiz farklı bir alan karşımıza çıkmaktadır.
+<br>Bu noktada öncelikli olarak <strong>F12</strong> yada <strong>CTRL+SHIFT+I</strong> seçeneği ile sitenin kod yapısını inceliyoruz.
+<i>Aynı şekilde <strong>CTRL+U</strong> yada sayfa üzerinde her hangi bir alanda faremizin sağ tuşuna basarak <strong>Sayfa Kaynağını Görüntüle (View Page Source)</strong> seçeneklerinden biri ile de kod yapısına bakabilirsiniz.</i>
 <br>Kod yapısını incelediğimizde aşağıdaki gibi HTML yapısı bizleri karşılıyor.
 ```
 <html>
@@ -22,9 +22,11 @@ _Aynı şekilde **CTRL+U** yada sayfa üzerinde her hangi bir alanda faremizin s
 	</body>
 </html>
 ```
-Bu hali ile bir anlam ifade etmiyor gibi görünsede *_background-image: url("background.png");_* bize aradığımız ipucu vermektedir. Gelin şimdi bunu inceyelim.
-* Alıştırmaya başladığımızda bizi yönlendirdiği site, http://35.190.155.168/f7bb0df1c6/ şeklindedir. Sitenin adresinden bir dizin yapısı olduğunu anlıyoruz.
-* İlk olarak adresin sonunda yer alan *f7bb0df1c6/* kısmını silerek klasör yapısının açık olup olmadığını kontrol ediyoruz. Yararlı herhangi bir veriye ulaşamadık.
-* Bu sefer adresin sonuna *background.png* ekliyoruz. Çünkü arka plan resmi bir URL olarak tanıtılmış, bu da bize sitede farklı bir yönlendirme olduğunu göstermektedir.
+Bu hali ile bir anlam ifade etmiyor gibi görünsede <strong>background-image: url("background.png");</strong> bize aradığımız ipucu vermektedir. Gelin şimdi bunu inceyelim.
+<ul>
+ <li>Alıştırmaya başladığımızda bizi yönlendirdiği site, http://35.190.155.168/f7bb0df1c6/ şeklindedir. Sitenin adresinden bir dizin yapısı olduğunu anlıyoruz.
+ <li>İlk olarak adresin sonunda yer alan <strong>f7bb0df1c6/</strong> kısmını silerek klasör yapısının açık olup olmadığını kontrol ediyoruz. Yararlı herhangi bir veriye ulaşamadık.
+ <li>Bu sefer adresin sonuna <strong>background.png</strong> ekliyoruz ve adresimiz http://35.190.155.168/f7bb0df1c6/background.png şeklini almaktadır. Çünkü arka plan resmi bir URL olarak tanıtılmış, bu da bize sitede farklı bir yönlendirme olduğunu göstermektedir.
+</ul>
 
-SONUÇ: İlgili bayrak ele geçirilmiştir.
+<strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.

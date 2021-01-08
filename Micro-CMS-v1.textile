@@ -1,0 +1,79 @@
+<a href="https://ctf.hacker101.com/ctf">https://ctf.hacker101.com/ctf</a> sitesinde yer alan <strong>Micro-CMS v1</strong> başlıklı alıştırmanın olduğu satırın sonunda yer alan <strong>GO</strong> seçeneği ile alıştırmamıza başlıyoruz.
+<br>Sayfaya giriş yaptığımızda aşağıdaki şeklinde alt sayfaları olan bir karşılama sayfası görüyoruz.
+<ul>
+	<li><strong>Testing</strong></li>
+	<li><strong>Markdown Test</strong></li>
+</ul>
+<strong><br>Create a new page</strong>
+
+<br>Bu noktada öncelikli olarak ilgili alt sayfalara tıklayarak bizleri hangi sayfaların karşıladığını kontrol ediyoruz.
+<br>Ayrıca, hem alıştırmamızın ana sayfasında hem de alt sayfalarda <strong>F12</strong> yada <strong>CTRL+SHIFT+I</strong> seçeneği ile sayfaların kod yapısını inceliyoruz.
+<i>Aynı şekilde <strong>CTRL+U</strong> yada sayfa üzerinde her hangi bir alanda faremizin sağ tuşuna basarak <strong>Sayfa Kaynağını Görüntüle (View Page Source)</strong> seçeneklerinden biri ile de kod yapısına bakabilirsiniz.</i>
+<br>Ana sayfanın kod yapısını incelediğimizde aşağıdaki gibi HTML yapısı bizleri karşılıyor. Burada dikkat ederseniz eğer, alt sayfaların dizin sayısının (Veri tabanındaki ID bilgisi) olduğunu görebilirsiniz.
+```
+<html>
+	<head>
+		<style class="vjs-styles-defaults">
+			.video-js {width: 300px;height: 150px;}
+			.vjs-fluid {padding-top: 56.25%}
+		</style>
+		<title>Micro-CMS</title>
+	</head>
+	<body>
+		<ul>
+			<li><a href="page/1">Testing</a></li>
+			<li><a href="page/2">Markdown Test</a></li>
+		</ul>
+		<a href="page/create">Create a new page</a>
+	</body>
+</html>
+```
+
+<ul>
+	<li>İlk olarak, <strong>Create a new page</strong> alanından yeni bir sayfa oluşturuyoruz. Oluşturduğumuz sayfanın kodlarını incelediğimizde aşağıdaki gibi HTML yapısı bizleri karşılıyor.</li>
+</ul>
+```
+<html>
+	<head>
+		<style class="vjs-styles-defaults">
+			.video-js {width: 300px;height: 150px;}
+			.vjs-fluid {padding-top: 56.25%}
+		</style>
+		<title>New-Created-Page</title>
+	</head>
+	<body>
+		<a href="../">&lt;-- Go Home</a><br>
+		<a href="edit/10">Edit this page</a>
+		<h1>New-Created-Page</h1>
+		<p>New-Created-Page</p>
+	</body>
+</html>
+```
+Bu noktada dikkat etmemiz gereken hususları şu şekilde açıklamak isterim.
+<ul>
+	<li>Ana sayfanın kodlarını incelediğimizde alt sayfaların dizin sayısının (Veri tabanındaki ID bilgisi) sıralı olarak gittiği görülmektedir. "page/1", "page/2"
+	<li>Bizim oluşturduğumuz sayfamızdaki dizin sayısının ise sıradan verilmediği görülmektedir. "page/10"
+	<li>Bu bilgiden yola çıkarak, öncelikle oluşan alt sayfaları, dizin sayılarını değiştirerek "page" dizini altından kontrol ediyoruz ve sayfalardan birinde farklı bir hata mesajı ile karşılaşıyoruz.
+	<li>Bu sayfanın ID bilgisi referans alarak, oluşturduğumuz sayfanın kod yapısında görmüş olduğumuz "edit" dizinini referans sayfamız için kontrol ediyoruz.
+</ul>
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>İkinci olarak, aslında bir önceki çözümde öğrendiğimiz bilgiden yola çıkarak ilerliyoruz.
+	<li>Veri tabanı olduğunu "edit/1", "edit/2", "edit/10" bilgilerinden öğrenmiştik, dolayısıyla bu noktada SQLi zafiyeti olup olmadığını kontrol ediyoruz.
+	<li>URL sonuna eklenebilecek karakterleri kullanarak zafiyet olup olmadığı bilgisine erişiyoruz.
+</ul>
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>Üçüncü olarak, alt sayfaları düzenle seçeneğinden düzenlemek istediğimizde, her sayfada istinasız <i>Markdown is supported, but scripts are not</i> şeklinde bir bilginin yer aldığını görüyoruz.
+	<li>Bununla beraber, sayfalardan birinde buton olduğunu ve tıklandığında herhangi bir işlem yapmadığı fark ediyoruz.
+	<li>Her ne kadar "kod parçacığı deseklenmemektedir" bilgisi yer alsa da, bunun bir yanıltma olabileceğini düşünerek, genellikle buton etiketi birlikte kullanılan basit bir JavaScript tıklama fonsiyonu ekliyoruz.
+	<li>Sayfayı kayıt ettikten sonra, butona tıkladığımızda her hangi bir değişiklik olmadığını görüyoruz ve sayfanın kodunu inceliyoruz.
+</ul>
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>Son olarak, bir önceki çözümden elde ettiğimiz bilgiden yola çıkarak XSS zafiyetini kontrol ediyoruz.
+	<li>Zafiyet aramak istediğimiz alt sayfalardan birinde düzenleme seçeneği ile sayfayı düzenliyoruz.
+	<li>Başlık kutucuğuna eklenebilecek karakterleri kullanarak zafiyet olup olmadığı bilgisine erişiyoruz.
+	<li>Sayfayı kayıt ettikten sonra her hangi bir değişiklik olmadığını görüyoruz. Etkisinin farklı bir sayfada olacağını düşünerek (Bakınız: İkinci çözümdeki etkinin kaynak kodunda görünmesi) ilgili sayfadan erişebileceğiniz tek yer olan ana sayfaya geri dönüyoruz.
+</ul>
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.

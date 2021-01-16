@@ -1,0 +1,93 @@
+<a href="https://ctf.hacker101.com/ctf">https://ctf.hacker101.com/ctf</a> sitesinde yer alan <strong>Postbook</strong> başlıklı alıştırmanın olduğu satırın sonunda yer alan <strong>GO</strong> seçeneği ile alıştırmamıza başlıyoruz.
+
+Sayfaya giriş yaptığımızda bizleri kullanıcı adı ve parola ile giriş yapabileceğimiz ve yeni hesap oluşturarak kayıt olabileceğimiz bir internet sitesi karşılamaktadır.
+
+!https://user-images.githubusercontent.com/50519199/104782316-10e32f80-5795-11eb-95b3-515c23734b05.jpg(postbook-welcome)!
+
+<ul>
+	<li>İlk olarak, kullanıcı adı ve parola belirleyerek yeni bir hesap oluşturuyoruz ve oluşturduğumuz hesap ile siteye giriş yapıyoruz.</li>
+</ul>
+Sayfaya giriş yaptığımızda bizleri hoş geldin sayfası karşılamaktadır.
+Sayfada ilk dikkatimizi çeken kısım, farklı kullanıcı isimleri ile yazı girişlerinin yapılmış olması ve bu yazıların başlıklarına tıkladığımızda okuyabilir olduğumuzdur.
+Bir diğer fark ettiğimiz durum ise mevcut yazıları açtığımızda, yazıların sahip olduğu URL adresinde yer alan ID bilgisinin sıralı gitmediğidir. "<strong>id=1</strong>", "<strong>id=3</strong>"
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>İkinci olarak; kendi hesabımızla yazı girişi yapıyoruz.</li>
+</ul>
+Yazıyı oluşturduğumuzda "<strong>düzenle</strong>" ve "<strong>sil</strong>" seçeneklerinin geldiğini görüyoruz.
+"<strong>Düzenle</strong>" seçeneği seçerek yazımızı düzenleme alanında görüntülüyoruz.
+Bir önceki çözümde ID bilgisini değiştirerek başka yazılara erişebilmiştik. Şimdi aynısını düzenleme alanında deniyoruz.
+Bu noktada, IDOR (Insecure Direct Object References)[1] zafiyeti olduğunu anlıyoruz ve yazıyı kayıt ediyoruz.
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>Üçüncü olarak; bir önceki çözümden faydalanarak ilerliyoruz.</li>
+</ul>
+Kod yapısını <strong>F12</strong> yada <strong>CTRL+SHIFT+I</strong> seçeneği ile inceliyoruz.
+"<strong>Sil</strong>" seçeneğinin ID bilgisi yerinde, rakam ve sayılardan oluşan karışık bir dizim (Hash) olduğunu fark ettik.
+Bu bilginin MD5 (32 karakter), SHA1 (40 karakter), SHA256 (64 karakter) gibi bir kriptografi fonksiyonu olabileceğini düşünerek çözmeye çalışıyoruz.
+İlgili bilginin karakter uzunluğunun MD5 ile aynı olduğunu anlıyoruz ve MD5Online[2] ile çözümlediğimizde "<strong>düzenle</strong>" ile aynı ID bilgisi olduğu görüyoruz.
+Farklı kullanıcılara ait yazılardan birinin ID bilgisini MD5 ile şifreliyoruz ve bu şifreyi "<strong>sil</strong>" alanında kullanıyoruz.
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>Dördüncü olarak; metin girişi yaptığımız alanın kod yapısını inceliyoruz.</li>
+</ul>
+Kod yapısını incelediğimizde, metin alanına ait kod parçacığında hesabımıza ait ID bilgisi ile yazı paylaşabildiğimizi görüyoruz.
+Bu değeri farklı bir değer ile değiştirerek başkası adına kendi yazdığımız yazımızı yayımlamayı deniyoruz.
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>Beşinci olarak; açtığımız hesabın ayarlar sekmesine tıklıyoruz.</li>
+</ul>
+Kullanıcı adı ve parolamınızın yer aldığını görmekteyiz. Giriş yapmış olduğumuz sayfanın bize özel olduğunu ve oturum açma bilgilerinin kayıt edildiğini biliyoruz.
+Parola bilgisi gizli karakter olarak görünse de kod yapısını incelediğimizde parola bilgisinin açık olarak yer aldığını görmekteyiz.
+"<strong>Ağ</strong>" <strong>(Network)</strong> sekmesinden "<strong>çerezler</strong>" <strong>(Cookies)</strong> alanına tıkladığımızda daha önceki çözümlerden bildiğimiz gibi bir MD5 değeri ile karşılıyoruz.
+
+!https://user-images.githubusercontent.com/50519199/104784919-5b1adf80-579a-11eb-8c5b-0118d70c6eb6.jpg(postbook-cookies)!
+
+MD5Online[2] ile bu değeri çözümlediğimizde kendi kullanıcımıza ait ID bilgisine ulaştığımızı görüyoruz.
+Ana sayfada, "<strong>admin</strong>" ve "<strong>user</strong>" adında iki farklı kullanıcı olduğunu ve ID bilgilerini ikinci çözümde öğrenmiştik.
+Bu kullanıcılara ait ID değerlerden birini MD5Online[2] ile şifreliyoruz.
+Cookie Quick Manager[3] eklentisi ile ilgili değeri değiştirerek sayfayı yeniliyoruz.
+
+!https://user-images.githubusercontent.com/50519199/104785905-b948c200-579c-11eb-9124-ce47a5d34aa6.jpg(cookie-quick-manager)!
+
+Artık farklı bir kullanıcının bilgilerinin yer aldığı sayfayı görüntülemekteyiz ve sayfa kodlarını inceleyerek ilgili kullanıcıya ait parola bilgisine erişiyoruz.
+Bu bilgileri kullanarak siteye giriş yapıyoruz.
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>Altıncı olarak; bir önceki çözümde yaptığımız işlemlerin aynısını diğer kullanıcı için tekrar ediyoruz.</li>
+</ul>
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+<ul>
+	<li>Yedinci olarak; bu çözümde Burp Suite uygulaması kullanılmıştır. Ek olarak; <strong>Mehmet İnce</strong>'nin[4] [5] <strong>Can Değer</strong>'in[6] [7] yayınına konuk olduğu <strong>Burp Suite Eğitimi</strong>'nden[8] faydalanılmıştır.</li>
+</ul>
+İlk olarak, ana sayfada yazmış olduğumuz yazılardan birine tıklayarak görüntüleme sayfasına geçiyoruz.
+Sonrasında FoxyProxy[9] eklentisi ile ağ trafiğini Burp Suite doğru yönlendiriyoruz.
+
+!https://user-images.githubusercontent.com/50519199/104787539-ca93cd80-57a0-11eb-9add-89efde416df3.jpg(foxy-proxy-settings)!
+
+Burp Suite uygulamasında "<strong>Proxy</strong>" sekmesinden "<strong>Intercept</strong>" kısmında görmüş olduğumuz "<strong>Raw</strong>" veriyi <strong>CTRL+I</strong> seçeneği yada farenin sağ tuşuna basarak "<strong>Send to Intruder</strong>" seçeneği ile "<strong>Intruder</strong>" alanına gönderiyoruz.
+
+!https://user-images.githubusercontent.com/50519199/104787729-5efe3000-57a1-11eb-88c9-a9af1f98001e.jpg(burp-suite-proxy)!
+
+"<strong>Intruder</strong>" sekmesinden "<strong>Positions</strong>" alanına geçerek ID bilgisini işaretliyoruz.
+
+!https://user-images.githubusercontent.com/50519199/104787847-bf8d6d00-57a1-11eb-9ac4-94f6fb90b587.jpg(burp-suite-intruder)!
+
+Aynı sekmeden "<strong>Payloads</strong>" alanına geçerek "<strong>Payload Sets</strong>" kısmından "<strong>Payload Type</strong>" olarak "<strong>Numbers</strong>", "<strong>Payload Options</strong>" kısmından ise "<strong>From</strong>", "<strong>To</strong>" ve "<strong>Step</strong>" değerlerini giriyoruz.
+
+!https://user-images.githubusercontent.com/50519199/104788182-9de0b580-57a2-11eb-955d-d5666f4b5720.jpg(burp-suite-payload)!
+
+"<strong>Start Attack</strong>" ile ID değerinin otomatik olarak değişmesini sağlatıyoruz. Böylece, siteye gidecek olan "<strong>Request</strong>" ve siteden gelecek "<strong>Reponse</strong>" sonuçları listeleniyor. Sonuçları "<strong>Length</strong>" değerine göre sıralayarak "<strong>Reponse</strong>" sekmesini inceliyoruz.
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+
+<strong>Kaynakça</strong>
+
+[1] Everything You Need to Know About IDOR (Insecure Direct Object References), Ayşe Bilge Gündüz, <a href="https://medium.com/@aysebilgegunduz/everything-you-need-to-know-about-idor-insecure-direct-object-references-375f83e03a87">https://medium.com/@aysebilgegunduz/everything-you-need-to-know-about-idor-insecure-direct-object-references-375f83e03a87</a>, <a href="https://github.com/aysebilgegunduz">https://github.com/aysebilgegunduz</a>
+[2] MD5Online, <a href="https://www.md5online.org/">https://www.md5online.org/</a>
+[3] Cookie Quick Manager, <a href="https://addons.mozilla.org/en-US/firefox/addon/cookie-quick-manager/">https://addons.mozilla.org/en-US/firefox/addon/cookie-quick-manager/</a>
+[4] Mehmet İnce, <a href="https://github.com/mdisec">https://github.com/mdisec</a>
+[5] mdisec, <a href="https://www.twitch.tv/mdisec">https://www.twitch.tv/mdisec</a>
+[6] Can Değer, <a href="https://github.com/lunizz">https://github.com/lunizz</a>
+[7] LuNiZz, <a href="https://www.twitch.tv/lunizz">https://www.twitch.tv/lunizz</a>
+[8] Burp Suite Eğitimi, <a href="https://www.twitch.tv/videos/580024014">https://www.twitch.tv/videos/580024014</a>
+[9] FoxyProxy, <a href="https://addons.mozilla.org/tr/firefox/addon/foxyproxy-standard/">https://addons.mozilla.org/tr/firefox/addon/foxyproxy-standard/</a>

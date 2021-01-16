@@ -80,6 +80,8 @@ Aynı sekmeden "<strong>Payloads</strong>" alanına geçerek "<strong>Payload Se
 "<strong>Start Attack</strong>" ile ID değerinin otomatik olarak değişmesini sağlatıyoruz. Böylece, siteye gidecek olan "<strong>Request</strong>" ve siteden gelecek "<strong>Reponse</strong>" sonuçları listeleniyor. Sonuçları "<strong>Length</strong>" değerine göre sıralayarak "<strong>Reponse</strong>" sekmesini inceliyoruz.
 <br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
 
+!https://user-images.githubusercontent.com/50519199/104808163-6cdda080-57f5-11eb-9725-93a7c3cd5f71.jpg(burp-suite-attack)!
+
 <strong>Kaynakça</strong>
 
 [1] Everything You Need to Know About IDOR (Insecure Direct Object References), Ayşe Bilge Gündüz, <a href="https://medium.com/@aysebilgegunduz/everything-you-need-to-know-about-idor-insecure-direct-object-references-375f83e03a87">https://medium.com/@aysebilgegunduz/everything-you-need-to-know-about-idor-insecure-direct-object-references-375f83e03a87</a>, <a href="https://github.com/aysebilgegunduz">https://github.com/aysebilgegunduz</a>

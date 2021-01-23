@@ -12,7 +12,7 @@ query tumkullanicilar{
 }
 ```
 
-Bu noktada, bize referans verebilmesi adına "<strong>DOCS</strong>" alanından adım adım ilerliyoruz. Referans dosyasını incelediğimizde "<strong>query</strong>" ile allUsers verisini çağırabileceğimizi görüyoruz.
+Bu noktada, bize referans verebilmesi adına "<strong>DOCS</strong>" alanından adım adım ilerliyoruz. Referans dosyasını incelediğimizde "<strong>query</strong>" ile "<strong>allUsers</strong>" verisini çağırabileceğimizi görüyoruz.
 "<strong>allUser</strong>" alanına tıkladığımızda "<strong>UsersConnection</strong>" isminde bir bağlantı noktası bizleri karşılamakta ve içeriğini görmek için tıklıyoruz. Kullanabileceğimiz argümanları ve bağlı olduğu diğer verileri görüyoruz.
 İki farklı seçenek karşımıza çıkıyor, ve kullanıcı bilgisi içerebileceğini düşündüğümüz "<strong>edges:[UsersEdge]!</strong>" ile ilerliyoruz. Aynı şekilde bizleri yeni iki seçenek karşılıyor ve "<strong>node:Users</strong>" ile devam ediyoruz.
 Burada bizden ID bilgisi girmemezi istiyor fakat kullanıcı isimlerini bilmediğimiz için "<strong>username:String</strong>" seçeneği ile devam ediyoruz.

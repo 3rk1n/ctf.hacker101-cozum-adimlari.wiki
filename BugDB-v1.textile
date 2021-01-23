@@ -1,0 +1,83 @@
+Sayfaya giriş yaptığımızda bizleri GraphQL[1] ekranı karşılamaktadır.
+
+En yalın açıklaması ile GraphiQL, bir GraphQL IDE tabanlı, açık kaynak kodlu, server-side (Sunucu Taraflı) bir teknolojidir. GraphQL ise REST'e göre daha verimli, güçlü ve esnek bir alternatif sağlayan yeni bir API standardıdır. GraphQL API'leri, uygulamanızın ihtiyaç duyduğu tüm verileri tek bir istekte getirir.
+
+!https://user-images.githubusercontent.com/50519199/105580626-8b680c80-5d9e-11eb-87c5-ad2cc39cca9a.png(graphql)!
+
+İlk olarak, "<strong>DOCS</strong>" alanında yer alan bilgileri okuyoruz.
+Sorguya başlayabilmek adına ilk olarak "<strong>query</strong>" yazarak sorgumuza isim veriyoruz. Sorgu sonucunda elbette hiç bir veri ile karşılaşmıyoruz çünkü herhangi bir sorgu çağırmadık.
+
+```
+query tumkullanicilar{
+}
+```
+
+Bu noktada, bize referans verebilmesi adına "<strong>DOCS</strong>" alanından adım adım ilerliyoruz. Referans dosyasını incelediğimizde "<strong>query</strong>" ile allUsers verisini çağırabileceğimizi görüyoruz.
+"<strong>allUser</strong>" alanına tıkladığımızda "<strong>UsersConnection</strong>" isminde bir bağlantı noktası bizleri karşılamakta ve içeriğini görmek için tıklıyoruz. Kullanabileceğimiz argümanları ve bağlı olduğu diğer verileri görüyoruz.
+İki farklı seçenek karşımıza çıkıyor, ve kullanıcı bilgisi içerebileceğini düşündüğümüz "<strong>edges:[UsersEdge]!</strong>" ile ilerliyoruz. Aynı şekilde bizleri yeni iki seçenek karşılıyor ve "<strong>node:Users</strong>" ile devam ediyoruz.
+Burada bizden ID bilgisi girmemezi istiyor fakat kullanıcı isimlerini bilmediğimiz için "<strong>username:String</strong>" seçeneği ile devam ediyoruz.
+
+Sorgumuzun son hali aşağıdaki gibi oluyor.
+
+```
+query tumkullanicilar{
+	allUsers{
+		edges{
+			node{
+				id:username
+			}
+		}
+	}
+}
+```
+
+Sorgumuzu çalıştırdığımızda ise aşağıdaki gibi bir sonuç görünmektedir.
+
+```
+{
+  "data": {
+    "allUsers": {
+      "edges": [
+        {
+          "node": {
+            "id": "admin"
+          }
+        },
+        {
+          "node": {
+            "id": "victim"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+Fakat, bu sonuçtan herhangi bir bilgiye erişemedik, o halde adım adım geri giderek sorgumuzda değişiklikler yapalım. "<strong>edges:[UsersEdge]!</strong>" alanına döndüğümüzde bu sefer "<strong>bugs</strong>" seçeneği ile deveam ediyoruz.
+"<strong>edges: [Bugs_Edge]!</strong>" seçeneğinden "<strong>node: Bugs_</strong>" seçimini gerçekleştiriyoruz. Burada görmüş olduğumuz ID bilgisinden "<strong>text: String</strong>" seçeneği ile yeni bir sorgu oluşturuyoruz.
+
+Sorgumuzun yeni hali aşağıdaki gibi oluyor.
+
+```
+query tumkullanicilar{
+	allUsers{
+		edges {
+			node{
+				bugs{
+					edges{
+						node{
+							id: text
+						}
+					}
+				}
+			}
+		}
+	}
+}
+```
+
+<strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+
+Kaynakça
+[1] GraphQL IDE Monorepo, https://github.com/graphql/graphiql

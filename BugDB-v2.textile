@@ -1,0 +1,107 @@
+Sayfaya giriş yaptığımızda bizleri GraphQL ekranı karşılamaktadır.
+
+En yalın açıklaması ile GraphiQL, bir GraphQL IDE tabanlı, açık kaynak kodlu, server-side (Sunucu Taraflı) bir teknolojidir. GraphQL ise REST’e göre daha verimli, güçlü ve esnek bir alternatif sağlayan yeni bir API standardıdır. GraphQL API’leri, uygulamanızın ihtiyaç duyduğu tüm verileri tek bir istekte getirir.
+
+!https://user-images.githubusercontent.com/50519199/105580626-8b680c80-5d9e-11eb-87c5-ad2cc39cca9a.png(graphql)!
+
+İlk olarak, “DOCS” alanında yer alan bilgileri okuyoruz.
+Sorguya başlayabilmek adına ilk olarak “query” yazarak sorgumuza isim veriyoruz. Sorgu sonucunda elbette hiç bir veri ile karşılaşmıyoruz çünkü herhangi bir sorgu çağırmadık.
+```
+query tumkullanicilar{
+}
+```
+Bu noktada, bize referans verebilmesi adına “DOCS” alanından adım adım ilerliyoruz. Referans dosyasını incelediğimizde “query” ile “allUsers” verisini çağırabileceğimizi görüyoruz.
+“allUser” alanına tıkladığımızda “UsersConnection” isminde bir bağlantı noktası bizleri karşılamakta ve içeriğini görmek için tıklıyoruz. Kullanabileceğimiz argümanları ve bağlı olduğu diğer verileri görüyoruz.
+İki farklı seçenek karşımıza çıkıyor, ve kullanıcı bilgisi içerebileceğini düşündüğümüz “edges:[UsersEdge]!” ile ilerliyoruz. Aynı şekilde bizleri yeni iki seçenek karşılıyor ve “node:Users” ile devam ediyoruz.
+Burada bizden ID bilgisi girmemezi istiyor fakat kullanıcı isimlerini bilmediğimiz için “username:String” seçeneği ile devam ediyoruz.
+
+Sorgumuzun son hali aşağıdaki gibi oluyor.
+```
+query tumkullanicilar{
+	allUsers{
+		edges{
+			node{
+			id:username
+			}
+		}
+	}
+}
+```
+Sorgumuzu çalıştırdığımızda ise aşağıdaki gibi bir sonuç görünmektedir.
+```
+{
+	"data": {
+		"allUsers": {
+			"edges": [
+				{
+					"node": {
+						"id": "admin"
+					}
+				},
+				{
+					"node": {
+						"id": "victim"
+					}
+				}
+			]
+		}
+	}
+}
+}
+```
+Fakat, bu sonuçtan herhangi bir bilgiye erişemedik, bu sefer “allBugs: [Bugs]” seçeneği ile devam ediyoruz ve yeni bir sorgu oluşturuyoruz.
+
+Sorgumuzun yeni hali aşağıdaki gibi oluyor.
+```
+query tumraporlar{
+	allBugs{
+		reporter{
+			id:username
+		}
+		private
+		text
+		reporterId
+	}
+}
+```
+Sorgumuzu çalıştırdığımızda ise aşağıdaki gibi bir sonuç görünmektedir.
+```
+{
+	"data": {
+		"allBugs": [
+			{
+				"reporter": {
+					"id": "admin"
+				},
+				"private": false,
+				"text": "This is an example bug",
+				"reporterId": 1
+			},
+		]
+	}
+}
+```
+Sadece "admin" için olan sonucun geldiği görünmektedir. Dolayısıyla "mutation"[<a href="https://graphql.org/learn/queries/">1</a>] seçeneğinden "victim" kullanıcısı için sorguyu çalıştırıyoruz.
+```
+mutation victimrapor{
+	modifyBug(id:2,private:false){
+		ok
+	}
+}
+```
+Sorgumuzu çalıştırdığımızda aşağıdaki cevap ile karşılaşıyoruz.
+```
+{
+	"data": {
+		"modifyBug": {
+			"ok": true
+		}
+	}
+}
+```
+Son olarak; "tumraporlar" sorgumuzu tekrar çalıştırıyoruz.
+
+<br><strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+
+KAYNAKÇA
+[1] GraphQL Queries and Mutations, https://graphql.org/learn/queries/

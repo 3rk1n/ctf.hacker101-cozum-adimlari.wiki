@@ -25,6 +25,6 @@ Sonucun başarılı olduğunu gördük ve parola denemeleri başlatıyoruz. Her 
 
 <strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
 
-Elde ettiğimiz kullanıcı adı ve parola ile siteye girdiğimiz mevcutta var olan ürünler üzerinden değişiklik yapabileceğimiz "<strong>edit</strong>" alanı olduğunu görüyoruz. Metin alanı olan alanlardan birinde direkt olarak XSS denemesi yapıyoruz. Sayfayı kayıt ettiğimizde herhangi bir değişiklik olmadığını gözlemliyoruz. Ana sayfaya geri döndüğümüzde girdiğimiZ XSS kod parçacığının çalıştığını görüyoruz ama sonuca ulaşamadığımızı görüyoruz. Dolayısıyla, sepete ürün eklemeyi deniyoruz.
+Elde ettiğimiz kullanıcı adı ve parola ile siteye girdiğimiz mevcutta var olan ürünler üzerinden değişiklik yapabileceğimiz "<strong>edit</strong>" alanı olduğunu görüyoruz. Metin alanı olan alanlardan birinde direkt olarak XSS denemesi yapıyoruz. Sayfayı kayıt ettiğimizde herhangi bir değişiklik olmadığını gözlemliyoruz. Ana sayfaya geri döndüğümüzde girdiğimiz XSS kod parçacığının çalıştığını görüyoruz ama sonuca ulaşamadığımızı görüyoruz. Dolayısıyla, sepete ürün eklemeyi deniyoruz.
 
 <strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.

@@ -1,0 +1,30 @@
+<a href="https://ctf.hacker101.com/ctf">https://ctf.hacker101.com/ctf</a> sitesinde yer alan <strong>Petshop PRO</strong> başlıklı alıştırmanın olduğu satırın sonunda yer alan GO seçeneği ile alıştırmamıza başlıyoruz.
+
+Sayfaya giriş yaptığımızda bizleri kedi ve köpek fotoğrafı satın alabileceğimiz bir internet sitesi karşılamaktadır. Dikkatimizi ilk çeken nokta direkt alışveriş alanında olduğumuz ve her hangi bir kullanıcı adı ve parola ile giriş yapmamış olmamız.
+
+!https://user-images.githubusercontent.com/50519199/107873258-4f6a2800-6ec2-11eb-8532-d228cba9efd6.png(petshop)!
+
+Sayfayı kontrol ettiğimizde "<strong>cart</strong>" (0 items in cart) ve "<strong>add</strong>" (Add to Cart) seçenekleri olduğunu ve kod yapısını "<strong>F12</strong>" yada "<strong>CTRL+SHIFT+I</strong>" seçeneği ile incelediğimizde ise görsellerin yer aldığı "<strong>static</strong>" alanı olduğunu görüyoruz.
+
+Sitedeki fotoğraflardan birini satın almak üzere "<strong>Add to Cart</strong>" seçeneği ile sepetimize ekliyoruz. Site bizi ödeme sayfasına yönlendiriyor ve kod yapısını incelediğimizde almış olduğumuz ürüne dair bilgilerin kod yapısı içerisinde yer aldığını görüyoruz. Bilgilerde düzenleme yaparak "<strong>Check Out</strong>" ile ödeme sayfasına ilerliyoruz.
+
+<strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+
+Siteye ilk girdiğimizde dikkatimizi çeken konu üzerinde araştırma yapmaya başlıyoruz. Kullanıcı adı ve parola girebileceğimiz bir sayfa olup olmadığını inceliyoruz. Bunun için Burp Suite uygulamasında "<strong>Intruder</strong>" sekmesinden "<strong>Positions</strong>" alanına geçerek dizin bilgisini işaretliyoruz. Aynı sekmeden "<strong>Payloads</strong>" alanına geçerek "<strong>Payload Sets</strong>" kısmından "<strong>Payload Type</strong>" olarak "<strong>Simple List</strong>", "<strong>Payload Options</strong>" kısmından ise kullanacağımız dizin listesinin yer aldığı dosyayı ekliyoruz. "<strong>Start Attack</strong>" ile dizin bilgisinin otomatik olarak değişmesini sağlatıyoruz. Böylece, siteye gidecek olan "<strong>Request</strong>" ve siteden gelecek "<strong>Reponse</strong>" sonuçları listeleniyor. Sonuçları "<strong>Status</strong>" değerine göre sıralayarak "<strong>Reponse</strong>" sekmesini inceliyoruz.
+
+Aradığımız sonuca ulaşıyoruz ama elimizde kullanıcı adı ve parola bilgisi bulunmamaktadır. Sayfada rastgele kullanıcı adı ve parola girişi yaptığımızda bizlere sadece kullanıcı adı hatalıdır şeklinde uyarı vermektedir.
+
+!https://user-images.githubusercontent.com/50519199/107876290-353a4500-6ed6-11eb-94c1-f82d9e722487.png(loginuser)!
+
+Dolayısıyla öncelikle kullanıcı adı bulamamız ve sonrasında parola bilgisine erişmemiz gerekmektedir. Burp Suite ile kullanıcı adı ve parola bilgisini bulmamız uzun süreceği farklı bir uygulamaya yöneliyoruz: "<strong>hydra</strong>"
+Hydra aracılığı ile öncelikle kullanıcı adı denemeleri yapıyoruz, kullanıcı adı bilgisine eriştikten sonra sitede deneme yaparak doğruluğunu test ediyoruz.
+
+!https://user-images.githubusercontent.com/50519199/107876918-1b9afc80-6eda-11eb-9bd3-c45bcb077f8f.jpg(loginpass)!
+
+Sonucun başarılı olduğunu gördük ve parola denemeleri başlatıyoruz. Her iki bilgiye de eriştikten sonra siteye giriş yapıyoruz.
+
+<strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
+
+Elde ettiğimiz kullanıcı adı ve parola ile siteye girdiğimiz mevcutta var olan ürünler üzerinden değişiklik yapabileceğimiz "<strong>edit</strong>" alanı olduğunu görüyoruz. Metin alanı olan alanlardan birinde direkt olarak XSS denemesi yapıyoruz. Sayfayı kayıt ettiğimizde herhangi bir değişiklik olmadığını gözlemliyoruz. Ana sayfaya geri döndüğümüzde girdiğimiZ XSS kod parçacığının çalıştığını görüyoruz ama sonuca ulaşamadığımızı görüyoruz. Dolayısıyla, sepete ürün eklemeyi deniyoruz.
+
+<strong>SONUÇ:</strong> İlgili bayrak ele geçirilmiştir.
